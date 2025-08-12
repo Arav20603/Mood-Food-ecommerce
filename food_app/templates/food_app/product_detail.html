@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Product Details Section -->
+    <div class="flex flex-col md:flex-row items-center bg-white shadow-md p-6 rounded-lg">
+        <div class="w-full md:w-1/2">
+            <!-- Adjust the image size here -->
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="h-60 w-80 object-cover rounded-md">
+        </div>
+        <div class="w-full md:w-1/2 md:ml-6">
+            <h2 class="text-2xl font-bold text-gray-800">{{ product.name }}</h2>
+            <p class="text-lg text-gray-600 mt-2">{{ product.description }}</p>
+            <p class="text-lg font-bold text-gray-600 mt-2">Mood: <span class="text-gray-400">{{ product.mood }}</span></p>
+            <p class="text-xl font-bold text-gray-900 mt-4">₹{{ product.price }}</p>
+            <div class="mt-6">
+                <a href="{% url 'cart:checkout_product' product.id %}" class="px-6 py-2 bg-green-500 text-white rounded-md shadow-md hover:bg-green-600">
+                    Buy Now
+                </a>
+                <!-- <a href="*" class="px-6 py-2 bg-green-500 text-white rounded-md shadow-md hover:bg-green-600">
+                    Buy Now
+                </a> -->
+                <a href="{% url 'cart:add_to_cart' product.id %}" class="px-6 py-2 bg-blue-500 text-white rounded-md shadow-md hover:bg-blue-600 ml-4">
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Comment Section -->
+    <div class="mt-12 bg-gray-100 p-6 rounded-lg">
+        <h3 class="text-xl font-bold text-gray-800">Comments</h3>
+        <form method="POST" action="" class="mt-4">
+            {% csrf_token %}
+            <textarea name="comment" rows="4" placeholder="Leave a comment..." 
+                      class="w-full p-3 border rounded-md focus:ring focus:outline-none"></textarea>
+            <button type="submit" 
+                    class="mt-4 px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                Submit
+            </button>
+        </form>
+        <div class="mt-6">
+            <!-- Display existing comments -->
+            {% for comment in product.comments.all %}
+                <div class="mb-4">
+                    <p class="text-sm text-gray-700">{{ comment.text }}</p>
+                    <p class="text-xs text-gray-500">- {{ comment.user }} on {{ comment.created_at }}</p>
+                </div>
+            {% empty %}
+                <p class="text-gray-500">No comments yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Related Products Section -->
+    <div class="mt-12">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Related Items</h3>
+        <div class="flex space-x-4 overflow-x-scroll">
+            {% for related_product in related_products %}
+                <div class="product-card bg-white shadow-md rounded-md overflow-hidden w-60">
+                    <img src="{{ related_product.image.url }}" alt="{{ related_product.name }}" 
+                         class="h-40 w-full object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold text-gray-800">{{ related_product.name }}</h3>
+                        <p class="text-gray-600 text-sm mt-1">{{ related_product.description|truncatewords:10 }}</p>
+                        <p class="text-gray-800 font-bold mt-2">${{ related_product.price }}</p>
+                        <a href="{% url 'food_app:product_detail' related_product.id %}" 
+                           class="inline-block mt-4 px-4 py-2 bg-blue-400 text-white text-sm font-medium rounded-md hover:bg-green-400">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="mt-4">
+            <a href="#" 
+               class="text-blue-500 hover:underline text-sm font-medium">
+                See More
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

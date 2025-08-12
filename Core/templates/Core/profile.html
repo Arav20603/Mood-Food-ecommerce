@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto py-8">
+    <!-- Profile Header -->
+    <div class="bg-white shadow-lg rounded-lg p-6 flex flex-col md:flex-row items-center justify-between mb-8">
+        <div class="flex items-center gap-6">
+            <!-- Profile Picture -->
+            <div class="w-24 h-24 rounded-full overflow-hidden bg-gray-200">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile Picture" class="w-full h-full object-cover">
+                {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-full w-full text-gray-500" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.5 0 4.5-2 4.5-4.5S14.5 3 12 3 7.5 5 7.5 7.5 9.5 12 12 12zm0 1.5c-3 0-9 1.5-9 4.5v2h18v-2c0-3-6-4.5-9-4.5z"></path>
+                    </svg>
+                {% endif %}
+            </div>
+            
+
+            <!-- User Information -->
+            <div>
+                <h1 class="text-2xl font-semibold text-gray-800">{{ profile.user.username }}</h1>
+                <p class="text-gray-500">{{ profile.user.email }}</p>
+                <a href="{% url 'Core:update_profile' %}" class="mt-2 inline-block text-blue-500 hover:text-blue-700">Edit Profile</a>
+            </div>
+        </div>
+
+        <!-- Update Profile Button -->
+        <a href="{% url 'Core:update_profile' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md hidden md:block">Update Profile</a>
+    </div>
+
+    <!-- Personal Information Section -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Personal Information</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <p><strong>Username:</strong> {{ profile.user.username }}</p>
+                <p><strong>Email:</strong> {{ profile.user.email }}</p>
+                <p><strong>Phone Number:</strong> {{ profile.phone_number|default:"Not Provided" }}</p>
+            </div>
+            <div>
+                <p><strong>Address:</strong> {{ profile.address|default:"Not Provided" }}</p>
+                <p><strong>Date of Birth:</strong> {{ profile.date_of_birth|date:"d M, Y" }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History Section -->
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Order History</h2>
+        {% if payments %}
+        <ul class="divide-y divide-gray-200">
+            {% for payment in payments %}
+            <li class="py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="font-medium text-gray-800">Order #{{ payment.id }}</p>
+                        <p class="text-gray-500">Payment Status: {{ payment.payment_status }}</p>
+                        <p class="text-gray-500">Total: ₹{{ payment.amount }}</p>
+                        <p class="text-gray-500">Payment Method: {{ payment.payment_method }}</p>
+                    </div>
+                    <a href="{% url 'Core:order_detail' payment.id %}" class="text-blue-500 hover:text-blue-700">View Details</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-gray-500">No orders found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

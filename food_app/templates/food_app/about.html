@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-6 mt-12">
+    <div class="text-center">
+        <h1 class="text-4xl font-bold text-indigo-600 mb-3">About Us</h1>
+        <p class="text-xl text-gray-700">
+            Welcome to <strong>Your Mood-Based Food Haven</strong>, where we bring a unique twist to online food ordering.
+            Your mood drives the menu, ensuring every bite resonates with how you feel!
+        </p>
+    </div>
+
+    <!-- Features Section -->
+    <section class="mt-10">
+        <div class="lg:flex lg:space-x-10">
+            <div class="lg:w-1/2 mb-6 lg:mb-0">
+                <img 
+                    src="https://media.istockphoto.com/id/1347375207/photo/hands-holding-sad-face-hiding-behind-happy-face-bipolar-and-depression-mental-health-split.jpg?b=1&s=612x612&w=0&k=20&c=xL5Kp5iqvxU5MuK_fmwNpJqFjn8QiY7P1bzQGHXxkHQ=" 
+                    alt="Mood-based food illustration" 
+                    class="w-full h-full object-cover rounded-lg shadow-xl">
+            </div>
+            <div class="lg:w-1/2">
+                <h2 class="text-3xl font-semibold text-green-600">What Makes Us Unique?</h2>
+                <ul class="mt-4 space-y-4 text-lg text-gray-600">
+                    <li class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l5 5L20 7"></path>
+                        </svg>
+                        <strong>Personalized Menus:</strong> Tailored to your mood, from happy to adventurous.
+                    </li>
+                    <li class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l5 5L20 7"></path>
+                        </svg>
+                        <strong>Wide Variety:</strong> Pizzas, salads, snacks, and international cuisines.
+                    </li>
+                    <li class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l5 5L20 7"></path>
+                        </svg>
+                        <strong>Healthy Choices:</strong> Wholesome options for every mood.
+                    </li>
+                    <li class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l5 5L20 7"></path>
+                        </svg>
+                        <strong>Seamless Experience:</strong> User-friendly interface.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mt-10 text-center">
+        <h2 class="text-3xl font-semibold text-yellow-500">Our Mission</h2>
+        <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+            At <strong>Your Mood-Based Food Haven</strong>, we believe food is more than sustenance; 
+            it’s an expression of emotion. Our mission is to transform your dining experience by aligning 
+            your cravings with your emotions.
+        </p>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="mt-10 text-center">
+        <h2 class="text-3xl font-semibold text-blue-500">Get Started Today</h2>
+        <p class="mt-4 text-lg text-gray-600">
+            Explore our carefully curated menu and let your mood guide your taste buds. Whether you're happy, 
+            relaxed, or feeling adventurous, we've got something special for you!
+        </p>
+        <a href="{% url 'food_app:home' %}" class="inline-block mt-6 px-8 py-3 text-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-md transition duration-200">
+            Explore Menu
+        </a>
+    </section>
+</div>
+{% endblock %}

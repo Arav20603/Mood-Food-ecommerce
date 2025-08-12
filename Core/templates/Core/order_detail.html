@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto py-6">
+    <h1 class="text-3xl font-semibold mb-6">Payment #{{ payment.id }} Details</h1>
+
+    <!-- <div class="bg-white shadow-md rounded-md p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">Products in Order</h2>
+        {% if products %}
+            <ul>
+                {% for item in products %}
+                <li class="flex justify-between">
+                    {% if item.product %}
+                        <span>{{ item.product.name }}</span>
+                        <span>₹{{ item.product.price }}</span>
+                    {% else %}
+                        <span>{{ item.name }}</span>
+                        <span>₹{{ item.price }}</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No products associated with this payment.</p>
+        {% endif %}
+    </div> -->
+
+    <div class="bg-white shadow-md rounded-md p-6">
+        <h2 class="text-xl font-semibold mb-4">Payment Summary</h2>
+        <p><strong>Status:</strong> {{ payment.payment_status }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ payment.amount }}</p>
+        <p><strong>Payment Method:</strong> {{ payment.payment_method }}</p>
+        <p><strong>Payment Date:</strong> {{ payment.created_at }}</p>
+    </div>
+</div>
+{% endblock %}

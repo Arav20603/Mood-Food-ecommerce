@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Ordering Website</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- Include jQuery -->
+  <style>
+    body {
+      background-color: #f5f5f5;
+      /* Light gray */
+    }
+
+    /* .navbar-link:hover {
+      color: #ffcc00;
+      transition: color 0.3s ease;
+    } */
+    .horizontal-scroll {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+    }
+
+    .horizontal-scroll::-webkit-scrollbar {
+      display: none;
+      /* Hide scrollbar for a cleaner look */
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1a202c;
+      /* Tailwind's gray-900 */
+    }
+
+    .category-container {
+      margin-bottom: 2rem;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .navbar-link {
+      transition: all 0.3s ease-in-out;
+    }
+
+    .navbar-link:hover {
+      color: #1d4ed8;
+    }
+
+    .navbar-link.active {
+      border-bottom: 2px solid #1d4ed8;
+      /* Tailwind blue-500 */
+    }
+  </style>
+</head>
+
+<body class="font-mono">
+  <!-- Navbar -->
+  <header class="sticky top-0 bg-gray-800 text-white shadow-md z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex-shrink-0 text-2xl font-bold">
+          Syndicate-Foods
+        </div>
+
+        <!-- Links -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="{% url 'food_app:home' %}"
+            class="navbar-link px-3 py-2 text-sm font-medium {% if request.path == '/' %}border-b-2 border-blue-500{% endif %}">
+            Home
+          </a>
+          <a href="{% url 'food_app:mood_selection' %}"
+            class="navbar-link px-3 py-2 text-sm font-medium {% if request.path == '/mood/' %}border-b-2 border-blue-500{% endif %}">
+            Moods
+          </a>
+          <a href="{% url 'food_app:categories' %}"
+            class="navbar-link px-3 py-2 text-sm font-medium {% if request.path == '/categories/' %}border-b-2 border-blue-500{% endif %}">
+            Categories
+          </a>
+          <a href="{% url 'food_app:about' %}"
+            class="navbar-link px-3 py-2 text-sm font-medium {% if request.path == '/about/' %}border-b-2 border-blue-500{% endif %}">
+            About
+          </a>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="relative">
+          <input id="search-input" type="text" placeholder="Search..."
+            class="rounded-lg px-4 py-2 text-black focus:outline-none w-64">
+          <div id="search-results" class="absolute z-10 text-black text-sm bg-white shadow-lg mt-2 w-full max-h-60 overflow-y-auto hidden">
+            <!-- Search results will appear here -->
+          </div>
+        </div>
+
+        <!-- Profile & Cart -->
+        <div class="flex items-center space-x-4">
+          <!-- Profile Dropdown -->
+          <div class="relative group">
+            <!-- Profile Icon and Name -->
+            <button class="flex items-center space-x-2 group-hover:cursor-pointer focus:outline-none">
+              <img src="https://cdn-icons-png.flaticon.com/128/1946/1946429.png" alt="Profile"
+                class="w-8 h-8 bg-white rounded-full shadow-md border border-gray-300">
+              <svg
+                class="w-4 h-4 text-gray-600 group-hover:text-blue-500 transition-transform duration-300 transform group-hover:rotate-180"
+                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div
+              class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 w-44 py-2 transition-opacity duration-300">
+              {% if user.is_authenticated %}
+              <!-- View Profile -->
+              <a href="{% url 'Core:profile' %}"
+                class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-500 transition-colors duration-300">
+                <svg class="w-5 h-5 text-gray-500 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 12c2.28 0 4-1.72 4-4s-1.72-4-4-4-4 1.72-4 4 1.72 4 4 4zm0 2c-4 0-8 2-8 6h16c0-4-4-6-8-6z" />
+                </svg>
+                View Profile
+              </a>
+
+              <!-- Logout -->
+              <a href="{% url 'Core:logout' %}"
+                class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-100 hover:text-red-500 transition-colors duration-300">
+                <svg class="w-5 h-5 text-red-500 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7" />
+                </svg>
+                Logout
+              </a>
+
+              {% else %}
+              <!-- Sign-Up -->
+              <a href="{% url 'Core:register' %}"
+                class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-500 transition-colors duration-300">
+                <svg class="w-5 h-5 text-gray-500 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m16 0a4 4 0 00-4-4m0 4a4 4 0 01-4-4m0 4a4 4 0 00-4-4" />
+                </svg>
+                Sign-Up
+              </a>
+
+              <!-- Login -->
+              <a href="{% url 'Core:login' %}"
+                class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-500 transition-colors duration-300">
+                <svg class="w-5 h-5 text-gray-500 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+                Login
+              </a>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="{% url 'cart:cart_detail' %}" class="navbar-link px-3 py-2 text-sm font-medium">
+            <img src="https://cdn-icons-png.flaticon.com/128/4290/4290854.png" alt="Cart" class="w-8 h-8">
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="py-6">
+    {% block content %}
+    <!-- Page-specific content will go here -->
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between">
+        <div class="mb-4 md:mb-0">
+          <h4 class="font-bold text-lg">About Us</h4>
+          <p class="text-sm">We are a premier food delivery service bringing you the best products at your convenience.
+          </p>
+        </div>
+        <div class="mb-4 md:mb-0">
+          <h4 class="font-bold text-lg">Quick Links</h4>
+          <ul>
+            <li><a href="/" class="hover:underline">Home</a></li>
+            <li><a href="/categories" class="hover:underline">Categories</a></li>
+            <li><a href="/mood" class="hover:underline">Moods</a></li>
+            <li><a href="/about" class="hover:underline">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg">Contact Us</h4>
+          <p class="text-sm">Email: syndicate0ne@example.com</p>
+          <p class="text-sm">Phone: +918088276220</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const searchResultsDiv = document.getElementById('search-results');
+
+    searchInput.addEventListener('input', async function () {
+      const query = searchInput.value;
+      if (query.length > 2) {
+        const response = await fetch(`/search/?q=${query}`);
+        const data = await response.json();
+
+        // Clear previous results
+        searchResultsDiv.innerHTML = '';
+
+        // Display new search results
+        data.products.forEach(product => {
+          const productDiv = document.createElement('div');
+          productDiv.classList.add('p-2', 'hover:bg-gray-100');
+          productDiv.innerHTML = `
+          <a href="/product/${product.id}">
+            <img src="${product.image}" alt="${product.name}" class="w-16 h-16 mr-2">
+            <span>${product.name}</span>
+          </a>
+        `;
+          searchResultsDiv.appendChild(productDiv);
+        });
+
+        data.categories.forEach(category => {
+          const categoryDiv = document.createElement('div');
+          categoryDiv.classList.add('p-2', 'hover:bg-gray-100');
+          categoryDiv.innerHTML = `
+          <a href="/category/${category.id}">
+            <img src="${category.image}" alt="${category.name}" class="w-16 h-16 mr-2">
+            <span>${category.name}</span>
+          </a>
+        `;
+          searchResultsDiv.appendChild(categoryDiv);
+        });
+
+        // Show the results
+        searchResultsDiv.classList.remove('hidden');
+      } else {
+        searchResultsDiv.classList.add('hidden');
+      }
+    });
+  </script>
+
+</body>
+
+</html>
